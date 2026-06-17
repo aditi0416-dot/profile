@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditi Singh | Portfolio</title>
+  <meta name="description" content="Aditi Singh personal portfolio website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Global page styles and color tokens */
+    :root {
+      --bg: #0d0d0d;
+      --bg-elevated: #151515;
+      --bg-card: #111111;
+      --text: #f3f3f3;
+      --muted: #a7a7a7;
+      --accent: #00c853;
+      --accent-soft: rgba(0, 200, 83, 0.14);
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      --radius: 20px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, rgba(0, 200, 83, 0.08), transparent 35%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 6rem 0;
+    }
+
+    .section-heading {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0 0 1rem;
+      line-height: 1.1;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0;
+    }
+
+    /* Sticky navbar styles */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: rgba(13, 13, 13, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-avatar {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(0, 200, 83, 0.5);
+      box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.08);
+      flex: 0 0 auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 0.35rem 0;
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Hero section styles */
+    .hero {
+      padding: 7rem 0 5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 0.95;
+      margin: 0 0 1rem;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-copy .subtitle {
+      min-height: 3rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      margin: 0 0 2rem;
+      max-width: 55ch;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 0.6rem 0.9rem;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 999px 999px 0;
+      background: rgba(0, 200, 83, 0.05);
+      box-shadow: inset 0 0 0 1px rgba(0, 200, 83, 0.08);
+      animation: subtitleReveal 0.8s ease-out both;
+    }
+
+    .subtitle-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.34rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(0, 200, 83, 0.12);
+      color: #dfffe9;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .subtitle-badge::before {
+      content: '';
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.45);
+      animation: pulseDot 1.6s ease-out infinite;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.95rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04140a;
+      box-shadow: 0 14px 35px rgba(0, 200, 83, 0.25);
+    }
+
+    .btn-secondary {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(21, 21, 21, 0.95), rgba(17, 17, 17, 0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 200, 83, 0.24);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: auto -20% -20% auto;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(0, 200, 83, 0.12);
+      filter: blur(10px);
+    }
+
+    .hero-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .hero-stat {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .stat-row strong {
+      color: var(--accent);
+    }
+
+    /* About section styles */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      gap: 1.5rem;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    .about-copy {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .about-copy:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 200, 83, 0.2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin: 0 0 1rem;
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .profile-frame {
+      background: linear-gradient(180deg, rgba(0, 200, 83, 0.16), rgba(255, 255, 255, 0.02));
+      padding: 0.85rem;
+      border-radius: calc(var(--radius) + 4px);
+      border: 1px solid rgba(0, 200, 83, 0.2);
+      box-shadow: var(--shadow);
+      width: min(100%, 360px);
+      justify-self: center;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .profile-frame:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(0, 200, 83, 0.34);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .profile-frame img {
+      width: 100%;
+      border-radius: 16px;
+      object-fit: cover;
+      object-position: center top;
+      aspect-ratio: 3 / 4;
+      max-height: 440px;
+    }
+
+    /* Skills section styles */
+    .skills-board {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 1rem;
+      margin-top: 2rem;
+      align-items: stretch;
+    }
+
+    .scoreboard-panel {
+      background: linear-gradient(180deg, rgba(21, 21, 21, 0.98), rgba(15, 15, 15, 0.98));
+      border: 1px solid rgba(0, 200, 83, 0.18);
+      border-radius: 22px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 1rem;
+      position: sticky;
+      top: 6.5rem;
+      height: fit-content;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .scoreboard-panel:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 200, 83, 0.3);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .scoreboard-label {
+      display: inline-flex;
+      width: fit-content;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(0, 200, 83, 0.12);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .scoreboard-title {
+      margin: 0;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    .scoreboard-text {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .scoreboard-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .scoreboard-meta strong {
+      font-size: 2.1rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .skill-bar-large {
+      height: 14px;
+    }
+
+    .skills-wrap {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .skill-card {
+      appearance: none;
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .skill-card:hover,
+    .skill-card:focus-visible,
+    .skill-card.active {
+      border-color: rgba(0, 200, 83, 0.55);
+      background: linear-gradient(180deg, rgba(0, 200, 83, 0.15), rgba(21, 21, 21, 0.96));
+      box-shadow: 0 16px 40px rgba(0, 200, 83, 0.16);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .skill-value {
+      color: #8cffb4;
+      font-size: 0.95rem;
+    }
+
+    .skill-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .skill-bar span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #00c853, #69f0ae);
+      transition: width 1.1s ease;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .skill-pill {
+      padding: 1rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(0, 200, 83, 0.14);
+      color: var(--text);
+      font-weight: 600;
+      text-align: center;
+      box-shadow: inset 0 0 0 1px rgba(0, 200, 83, 0.03);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .skill-pill:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 200, 83, 0.3);
+      background: rgba(0, 200, 83, 0.09);
+      box-shadow: 0 14px 30px rgba(0, 200, 83, 0.08);
+    }
+
+    /* Gallery section styles */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #101010;
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid transparent;
+      transition: border-color 0.35s ease;
+      pointer-events: none;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-item:hover::after {
+      border-color: var(--accent);
+    }
+
+    /* Contact section styles */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+      align-items: start;
+    }
+
+    .contact-info,
+    .contact-form {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .contact-info:hover,
+    .contact-form:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 200, 83, 0.2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-top: 0;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(0, 200, 83, 0.14);
+      color: var(--text);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-2px);
+      background: rgba(0, 200, 83, 0.08);
+      border-color: rgba(0, 200, 83, 0.34);
+      box-shadow: 0 12px 24px rgba(0, 200, 83, 0.08);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #0f0f0f;
+      color: var(--text);
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(0, 200, 83, 0.12);
+    }
+
+    .field textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+
+    .success-alert {
+      margin-top: 1rem;
+      padding: 0.95rem 1rem;
+      border-radius: 14px;
+      background: rgba(0, 200, 83, 0.12);
+      border: 1px solid rgba(0, 200, 83, 0.35);
+      color: #dfffe9;
+      display: none;
+    }
+
+    .success-alert.show {
+      display: block;
+    }
+
+    /* Footer styles */
+    .footer {
+      padding: 2rem 0 3rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .footer-accent {
+      width: 72px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Animation keyframes for the hero subtitle */
+    @keyframes subtitleReveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseDot {
+      0% {
+        box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.45);
+      }
+      70% {
+        box-shadow: 0 0 0 8px rgba(0, 200, 83, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 200, 83, 0);
+      }
+    }
+
+    /* Responsive styles for tablets and phones */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-layout,
+      .skills-board {
+        grid-template-columns: 1fr;
+      }
+
+      .scoreboard-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        padding: 4.5rem 0;
+      }
+
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .brand-avatar {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+        gap: 1rem;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy .subtitle {
+        display: inline-flex;
+        width: auto;
+      }
+
+      .profile-frame {
+        width: min(100%, 320px);
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- ======= NAVBAR SECTION: Edit brand links or add more pages here ======= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Aditi Singh home">
+        <img class="brand-avatar" src="about-photo.jpeg" alt="Aditi Singh profile photo" />
+        <span>Aditi Singh</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <div class="nav-links">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======= HERO SECTION: Main intro and call-to-action ======= -->
+  <main id="home" class="hero section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>Hi, I'm Aditi Singh</h1>
+        <p class="subtitle">MBA-BM Student | XIMB | Finance &amp; Strategy Enthusiast <span class="subtitle-badge">Open to opportunities</span></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#about" id="viewWorkBtn">View My Work</a>
+          <a class="btn btn-secondary" href="#contact">Get In Touch</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Highlights">
+        <p>Focused on finance, strategy, and thoughtful leadership.</p>
+        <div class="hero-stat">
+          <div class="stat-row">
+            <span>Program</span>
+            <strong>MBA-BM</strong>
+          </div>
+          <div class="stat-row">
+            <span>Institute</span>
+            <strong>XIMB</strong>
+          </div>
+          <div class="stat-row">
+            <span>Interest Areas</span>
+            <strong>Finance + Strategy</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ======= ABOUT SECTION: Edit your bio text here ======= -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-heading">About Me</h2>
+      <p class="section-lead">A quick introduction to my academic background, interests, and what I enjoy outside the classroom.</p>
+
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>Hello, I am Aditi Singh, an MBA-BM (2026–28) student at XIMB with a strong interest in finance, business strategy, and management. I am a curious learner who enjoys taking on new challenges, working collaboratively, and continuously developing both professionally and personally.</p>
+          <p>I am a fresher currently pursuing the MBA in Business Management (BM) program at XIMB. Prior to this, I completed my B.Com (Hons.) in Finance from XIM University. My academic journey has equipped me with a solid foundation in commerce and finance while helping me develop analytical, problem-solving, and leadership skills.</p>
+          <p>Outside academics, I enjoy reading, listening to music, and watching movies and television series. I also like staying informed about business trends, financial markets, and current affairs.</p>
+        </div>
+
+        <div class="profile-frame">
+          <img src="about-photo.jpeg" alt="Photo of Aditi Singh" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= SKILLS SECTION: Replace or expand the skills list here ======= -->
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="section-heading">My Skills</h2>
+      <p class="section-lead">Tap a skill to see its live score update in the interactive panel while the matching bar animates on the right.</p>
+
+      <div class="skills-board">
+        <div class="scoreboard-panel" aria-live="polite">
+          <span class="scoreboard-label">Interactive Skill Board</span>
+          <h3 class="scoreboard-title" id="activeSkillName">Communication</h3>
+          <p class="scoreboard-text" id="activeSkillDescription">Clear, confident communication that helps ideas land and teams move forward.</p>
+          <div class="scoreboard-meta">
+            <span>Current Score</span>
+            <strong id="activeSkillScore">90%</strong>
+          </div>
+          <div class="skill-bar skill-bar-large" aria-hidden="true"><span id="activeSkillBar" data-skill="90"></span></div>
+        </div>
+
+        <div class="skills-wrap">
+        <button type="button" class="skill-card skill-tab active" data-skill="90" data-title="Communication" data-description="Clear, confident communication that helps ideas land and teams move forward.">
+          <div class="skill-head">
+            <span class="skill-name">Communication</span>
+            <span class="skill-value">90%</span>
+          </div>
+          <div class="skill-bar"><span data-skill="90"></span></div>
+        </button>
+        <button type="button" class="skill-card skill-tab" data-skill="88" data-title="Teamwork" data-description="A collaborative mindset that keeps groups aligned and productive.">
+          <div class="skill-head">
+            <span class="skill-name">Teamwork</span>
+            <span class="skill-value">88%</span>
+          </div>
+          <div class="skill-bar"><span data-skill="88"></span></div>
+        </button>
+        <button type="button" class="skill-card skill-tab" data-skill="92" data-title="Analytical Thinking" data-description="Breaking down complex information into simple, useful insights.">
+          <div class="skill-head">
+            <span class="skill-name">Analytical Thinking</span>
+            <span class="skill-value">92%</span>
+          </div>
+          <div class="skill-bar"><span data-skill="92"></span></div>
+        </button>
+        <button type="button" class="skill-card skill-tab" data-skill="89" data-title="Problem-Solving" data-description="A practical approach to choosing smart solutions under pressure.">
+          <div class="skill-head">
+            <span class="skill-name">Problem-Solving</span>
+            <span class="skill-value">89%</span>
+          </div>
+          <div class="skill-bar"><span data-skill="89"></span></div>
+        </button>
+        </div>
+      </div>
+
+      <div class="skills-grid" aria-label="Additional skills">
+        <div class="skill-pill">Finance</div>
+        <div class="skill-pill">Data Analysis</div>
+        <div class="skill-pill">Leadership</div>
+        <div class="skill-pill">Strategic Decision-Making</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CONTACT SECTION: Change the form fields or contact details here ======= -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section-heading">Get In Touch</h2>
+      <p class="section-lead">Use the form below to send a message. It works on the front end only, so there is no backend setup needed.</p>
+
+      <div class="contact-layout">
+        <div class="contact-info">
+          <h3 style="margin-top: 0;">Let's connect</h3>
+          <p>If you'd like to discuss finance, strategy, internships, or just want to say hello, feel free to reach out.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="https://www.linkedin.com/in/aditisingh7/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="contact-link" href="mailto:aditi0416@gmail.com">Email</a>
+            <a class="contact-link" href="tel:+918969507299">Mobile</a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" placeholder="Your full name" required />
+            </div>
+            <div class="field">
+              <label for="emailAddress">Email Address</label>
+              <input type="email" id="emailAddress" name="emailAddress" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Message subject" required />
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div class="success-alert" id="successAlert" role="alert" aria-live="polite">Thanks! I'll get back to you soon.</div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER SECTION: Add more links or social icons here if needed ======= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-accent"></div>
+      <div class="footer-inner">
+        <p>© 2026 Aditi Singh. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/aditisingh7/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="mailto:aditi0416@gmail.com">Email</a>
+          <a href="tel:+918969507299">Mobile</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id], main[id]');
+    const skillBars = document.querySelectorAll('.skill-tab .skill-bar span');
+    const skillTabs = document.querySelectorAll('.skill-tab');
+    const activeSkillName = document.getElementById('activeSkillName');
+    const activeSkillDescription = document.getElementById('activeSkillDescription');
+    const activeSkillScore = document.getElementById('activeSkillScore');
+    const activeSkillBar = document.getElementById('activeSkillBar');
+    const contactForm = document.getElementById('contactForm');
+    const successAlert = document.getElementById('successAlert');
+
+    // Smoothly scrolls to each anchor target when a navbar link is clicked.
+    function handleNavClick(event) {
+      const targetId = event.currentTarget.getAttribute('href');
+      if (!targetId || !targetId.startsWith('#')) {
+        return;
+      }
+
+      const targetSection = document.querySelector(targetId);
+      if (!targetSection) {
+        return;
+      }
+
+      event.preventDefault();
+      targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Highlights the active navbar link based on which section is visible.
+    function setActiveLink(activeId) {
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === `#${activeId}`;
+        link.classList.toggle('active', isActive);
+      });
+    }
+
+    // Fills each skill bar when the skills section scrolls into view.
+    function animateSkills(entries, observer) {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) {
+          return;
+        }
+
+        skillBars.forEach((bar) => {
+          bar.style.width = `${bar.dataset.skill}%`;
+        });
+
+        const selectedTab = document.querySelector('.skill-tab.active') || skillTabs[0];
+        if (selectedTab) {
+          updateSkillBoard(selectedTab);
+        }
+
+        observer.unobserve(entry.target);
+      });
+    }
+
+    // Animates the scoreboard number from zero up to the selected skill score.
+    function animateScoreCount(targetScore) {
+      const startScore = Number.parseInt(activeSkillScore.textContent, 10) || 0;
+      const duration = 450;
+      const startTime = performance.now();
+
+      function step(currentTime) {
+        const progress = Math.min((currentTime - startTime) / duration, 1);
+        const currentScore = Math.round(startScore + (targetScore - startScore) * progress);
+        activeSkillScore.textContent = `${currentScore}%`;
+
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      }
+
+      window.requestAnimationFrame(step);
+    }
+
+    // Updates the live scoreboard to match the selected skill tab.
+    function updateSkillBoard(tab) {
+      const score = tab.dataset.skill || '0';
+      const title = tab.dataset.title || tab.querySelector('.skill-name')?.textContent || 'Skill';
+      const description = tab.dataset.description || '';
+
+      skillTabs.forEach((skillTab) => {
+        skillTab.classList.toggle('active', skillTab === tab);
+      });
+
+      if (activeSkillName) {
+        activeSkillName.textContent = title;
+      }
+
+      if (activeSkillDescription) {
+        activeSkillDescription.textContent = description;
+      }
+
+      if (activeSkillBar) {
+        activeSkillBar.style.width = '0%';
+        activeSkillBar.dataset.skill = score;
+        window.requestAnimationFrame(() => {
+          activeSkillBar.style.width = `${score}%`;
+        });
+      }
+
+      animateScoreCount(Number.parseInt(score, 10));
+    }
+
+    // Makes each skill tab respond to clicks and keyboard selection.
+    function bindSkillTabs() {
+      skillTabs.forEach((tab) => {
+        tab.addEventListener('click', () => updateSkillBoard(tab));
+        tab.addEventListener('mouseenter', () => updateSkillBoard(tab));
+        tab.addEventListener('focus', () => updateSkillBoard(tab));
+      });
+
+      if (skillTabs[0]) {
+        updateSkillBoard(skillTabs[0]);
+      }
+    }
+
+    // Shows a green success message after the contact form is submitted.
+    function showSuccessMessage() {
+      successAlert.classList.add('show');
+      window.setTimeout(() => {
+        successAlert.classList.remove('show');
+      }, 4000);
+    }
+
+    // Updates the active nav link based on the current scroll position.
+    function updateActiveLinkOnScroll() {
+      const scrollPosition = window.scrollY + window.innerHeight * 0.25;
+
+      let currentSectionId = 'home';
+
+      sections.forEach((section) => {
+        if (section.offsetTop <= scrollPosition) {
+          currentSectionId = section.id;
+        }
+      });
+
+      setActiveLink(currentSectionId);
+    }
+
+    // Initializes the skill bar animation observer.
+    function observeSkills() {
+      const skillsSection = document.querySelector('#skills');
+      if (!skillsSection) {
+        return;
+      }
+
+      const skillObserver = new IntersectionObserver(animateSkills, {
+        threshold: 0.35,
+      });
+
+      skillObserver.observe(skillsSection);
+    }
+
+    // Sets up the portfolio interactions after the page loads.
+    function initPortfolio() {
+      navLinks.forEach((link) => link.addEventListener('click', handleNavClick));
+      window.addEventListener('scroll', updateActiveLinkOnScroll, { passive: true });
+      window.addEventListener('resize', updateActiveLinkOnScroll);
+      updateActiveLinkOnScroll();
+      window.setInterval(updateActiveLinkOnScroll, 150);
+      bindSkillTabs();
+      observeSkills();
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          contactForm.reset();
+          showSuccessMessage();
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initPortfolio);
+  </script>
+</body>
+</html>
